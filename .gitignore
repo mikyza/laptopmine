@@ -1,6 +1,16 @@
-node_modules
+# Dependencies
+node_modules/
+/dist
+/build
+
+# Environment files
 .env
-dist
-build
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs and system files
 .DS_Store
 *.log
+.next/
