@@ -1,12 +1,10 @@
 // server.js (or index.js)
+// server.js
 import dns from 'dns';
-dns.setDefaultResultOrder('ipv4first'); // <-- ADD THIS LINE RIGHT HERE
+dns.setDefaultResultOrder('ipv4first');
 
-// ... rest of your imports
 import express from 'express';
 import { createServer } from 'http';
-import { parse } from 'url';
-import next from 'next';
 import { Server as SocketIOServer } from 'socket.io';
 import { Sequelize, DataTypes, Op } from 'sequelize';
 import jwt from 'jsonwebtoken';
