@@ -24,22 +24,10 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const dev = process.env.NODE_ENV !== 'production';
-const hostname = process.env.HOSTNAME || 'localhost';
-const port = parseInt(process.env.PORT || '3000', 10);
+const PORT = process.env.PORT || 5000;
 const JWT_SECRET = process.env.JWT_SECRET || 'SUPER_SECRET_LAPTOP_STORE_KEY_2026';
 
-console.log('🚀 Initializing premium laptop e-commerce backend platform...');
-console.log('DEBUG: Booting unified index.js architecture...');
-
-// Initialize Next.js compilation app
-const nextApp = next({ 
-  dev, 
-  hostname, 
-  port,
-  dir: path.join(__dirname, '../frontend/my-app') 
-});
-const nextHandler = nextApp.getRequestHandler();
+console.log('🚀 Initializing laptop e-commerce backend platform...');
 
 // ==========================================
 // 1. OFFLINE UPLOAD CONFIGURATION (MULTER)
