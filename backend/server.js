@@ -1,4 +1,3 @@
-// server.js (or index.js)
 // server.js
 import dns from 'dns';
 dns.setDefaultResultOrder('ipv4first');
@@ -14,7 +13,10 @@ import dotenv from 'dotenv';
 import multer from 'multer';
 import fs from 'fs';
 import path, { dirname } from 'path';
-import { fileURLToPath } from 'url';
+
+// --- CRITICAL FIX: Imported `parse` from 'url' and `next` from 'next' ---
+import { fileURLToPath, parse } from 'url'; 
+import next from 'next'; 
 
 dotenv.config();
 
@@ -26,6 +28,13 @@ const __dirname = dirname(__filename);
 
 const PORT = process.env.PORT || 5000;
 const JWT_SECRET = process.env.JWT_SECRET || 'SUPER_SECRET_LAPTOP_STORE_KEY_2026';
+
+// --- CRITICAL FIX: Initialized the Next.js application wrapper and variables ---
+const dev = process.env.NODE_ENV !== 'production';
+const hostname = process.env.HOSTNAME || 'localhost';
+const port = PORT; // Defined to map to your existing server.listen(port) call
+const nextApp = next({ dev, hostname, port });
+const nextHandler = nextApp.getRequestHandler();
 
 console.log('🚀 Initializing laptop e-commerce backend platform...');
 
